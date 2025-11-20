@@ -1,0 +1,102 @@
+openapi: 3.0.0
+info:
+  title: Student Management API
+  version: 1.0.0
+servers:
+- url: http://localhost:3000
+paths:
+  /students:
+    get:
+      summary: Get all students
+      operationId: studentsGET
+      responses:
+        "200":
+          description: List of students
+      x-swagger-router-controller: Default
+    post:
+      summary: Add a new student
+      operationId: studentsPOST
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Student"
+        required: true
+      responses:
+        "201":
+          description: Student created
+      x-swagger-router-controller: Default
+  /students/{id}:
+    get:
+      summary: Get student by ID
+      operationId: studentsIdGET
+      parameters:
+      - name: id
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Single student
+      x-swagger-router-controller: Default
+    put:
+      summary: Update a student
+      operationId: studentsIdPUT
+      parameters:
+      - name: id
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Student"
+        required: true
+      responses:
+        "200":
+          description: Student updated
+      x-swagger-router-controller: Default
+    delete:
+      summary: Delete student by ID
+      operationId: studentsIdDELETE
+      parameters:
+      - name: id
+        in: path
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+      responses:
+        "204":
+          description: Student deleted
+      x-swagger-router-controller: Default
+components:
+  schemas:
+    Student:
+      required:
+      - age
+      - course
+      - email
+      - name
+      - section
+      type: object
+      properties:
+        name:
+          type: string
+        age:
+          type: integer
+        email:
+          type: string
+          format: email
+        course:
+          type: string
+        section:
+          type: string
